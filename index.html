@@ -1,0 +1,1703 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vercel: Build and deploy the best Web experiences</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,10 90,85 10,85' fill='white'/></svg>" />
+</head>
+
+<body>
+  <!-- ============ SEARCH MODAL ============ -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-modal" id="searchModal">
+      <div class="search-input-wrapper">
+        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input type="text" class="search-input" id="searchInput" placeholder="Search documentation..."
+          autocomplete="off" autofocus />
+        <div class="search-kbd-close">
+          <kbd>ESC</kbd>
+        </div>
+      </div>
+      <div class="search-body" id="searchBody">
+        <!-- Default state: recent + suggestions -->
+        <div class="search-default" id="searchDefault">
+          <div class="search-group">
+            <div class="search-group-label">Recent</div>
+            <a href="#" class="search-result-item" data-category="recent">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span class="search-result-text">Deploying with Git</span>
+              <span class="search-result-tag">Docs</span>
+              <svg class="search-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+            <a href="#" class="search-result-item" data-category="recent">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span class="search-result-text">Environment Variables</span>
+              <span class="search-result-tag">Docs</span>
+              <svg class="search-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+            <a href="#" class="search-result-item" data-category="recent">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span class="search-result-text">Edge Functions</span>
+              <span class="search-result-tag">Docs</span>
+              <svg class="search-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+          </div>
+          <div class="search-group">
+            <div class="search-group-label">Quick Links</div>
+            <a href="#" class="search-result-item" data-category="link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+              <span class="search-result-text">Getting Started</span>
+              <span class="search-result-tag">Guide</span>
+              <svg class="search-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+            <a href="#" class="search-result-item" data-category="link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18M9 21V9" />
+              </svg>
+              <span class="search-result-text">Dashboard</span>
+              <span class="search-result-tag">App</span>
+              <svg class="search-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+            <a href="#" class="search-result-item" data-category="link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+              </svg>
+              <span class="search-result-text">API Reference</span>
+              <span class="search-result-tag">Docs</span>
+              <svg class="search-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+            <a href="#" class="search-result-item" data-category="link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              <span class="search-result-text">Security</span>
+              <span class="search-result-tag">Company</span>
+              <svg class="search-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+          </div>
+          <div class="search-group">
+            <div class="search-group-label">Popular</div>
+            <a href="#" class="search-result-item" data-category="popular">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <span class="search-result-text">Next.js on Vercel</span>
+              <span class="search-result-tag">Framework</span>
+              <svg class="search-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+            <a href="#" class="search-result-item" data-category="popular">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <span class="search-result-text">Serverless Functions</span>
+              <span class="search-result-tag">Feature</span>
+              <svg class="search-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+            <a href="#" class="search-result-item" data-category="popular">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <span class="search-result-text">Custom Domains</span>
+              <span class="search-result-tag">Docs</span>
+              <svg class="search-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Search results state -->
+        <div class="search-results" id="searchResults" style="display: none"></div>
+
+        <!-- No results state -->
+        <div class="search-empty" id="searchEmpty" style="display: none">
+          <div class="search-empty-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </div>
+          <p class="search-empty-title">No results found</p>
+          <p class="search-empty-desc">
+            Try searching for something else or browse the categories below.
+          </p>
+        </div>
+      </div>
+      <div class="search-footer">
+        <div class="search-footer-left">
+          <div class="search-footer-keys">
+            <kbd>↑</kbd><kbd>↓</kbd> <span>Navigate</span>
+          </div>
+          <div class="search-footer-keys"><kbd>↵</kbd> <span>Open</span></div>
+          <div class="search-footer-keys">
+            <kbd>ESC</kbd> <span>Close</span>
+          </div>
+        </div>
+        <div class="search-footer-right">
+          <span>Search by Vercel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="#" class="nav-logo">
+          <svg height="22" viewBox="0 0 75 65" fill="#fff">
+            <path d="M37.59.25l36.95 64H.64l36.95-64z" />
+          </svg>
+        </a>
+        <span class="nav-divider"></span>
+        <div class="nav-links">
+          <div class="nav-dropdown">
+            <button class="nav-link">
+              Products
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M4.5 6.5L8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" />
+              </svg>
+            </button>
+            <div class="dropdown-menu">
+              <div class="dropdown-grid">
+                <div class="dropdown-section">
+                  <span class="dropdown-label">DX Platform</span>
+                  <a href="#" class="dropdown-item">
+                    <div class="dropdown-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Previews</strong><span>Ship 6× faster</span>
+                    </div>
+                  </a>
+                  <a href="#" class="dropdown-item">
+                    <div class="dropdown-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 6v6l4 2" />
+                      </svg>
+                    </div>
+                    <div><strong>AI</strong><span>Vercel AI SDK</span></div>
+                  </a>
+                  <a href="#" class="dropdown-item">
+                    <div class="dropdown-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Firewall</strong><span>Protect your site</span>
+                    </div>
+                  </a>
+                </div>
+                <div class="dropdown-section">
+                  <span class="dropdown-label">Infrastructure</span>
+                  <a href="#" class="dropdown-item">
+                    <div class="dropdown-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <rect x="3" y="3" width="18" height="18" rx="2" />
+                        <path d="M3 9h18M9 21V9" />
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Analytics</strong><span>Web analytics</span>
+                    </div>
+                  </a>
+                  <a href="#" class="dropdown-item">
+                    <div class="dropdown-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Speed Insights</strong><span>Real metrics</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="nav-dropdown">
+            <button class="nav-link">
+              Solutions
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M4.5 6.5L8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+          <div class="nav-dropdown">
+            <button class="nav-link">
+              Resources
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M4.5 6.5L8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+          <a href="#" class="nav-link">Enterprise</a>
+          <a href="#" class="nav-link">Docs</a>
+          <a href="#" class="nav-link">Pricing</a>
+        </div>
+      </div>
+      <div class="nav-right">
+        <!-- SEARCH BUTTON -->
+        <button class="nav-search-btn" id="searchBtn" title="Search (⌘K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <span class="search-placeholder-text">Search...</span>
+          <kbd class="search-shortcut">⌘K</kbd>
+        </button>
+        <a href="#" class="nav-link nav-login">Log In</a>
+        <a href="#" class="btn-signup">Sign Up</a>
+      </div>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============ MOBILE MENU ============ -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-content">
+      <!-- Mobile search -->
+      <div class="mobile-search" id="mobileSearchTrigger">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <span>Search...</span>
+      </div>
+      <a href="#">Products</a>
+      <a href="#">Solutions</a>
+      <a href="#">Resources</a>
+      <a href="#">Enterprise</a>
+      <a href="#">Docs</a>
+      <a href="#">Pricing</a>
+      <a href="#">Contact</a>
+      <hr />
+      <a href="#">Log In</a>
+      <a href="#" class="btn-signup mobile-signup">Sign Up</a>
+    </div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-inner">
+      <a href="#" class="hero-pill">
+        <span class="pill-dot"></span>
+        Introducing the Frontend Cloud
+        <svg width="14" height="14" viewBox="0 0 16 16">
+          <path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </a>
+      <h1 class="hero-title">
+        <span>Build and deploy on the AI Cloud.</span>
+      </h1>
+      <p class="hero-desc">
+        Vercel provides the developer tools and cloud infrastructure to build, scale, and secure a faster, more
+        personalized web.
+      </p>
+      <div class="hero-buttons">
+        <a href="#" class="btn-white">
+          Start Deploying
+          <svg width="16" height="16" viewBox="0 0 16 16">
+            <path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </a>
+        <a href="#" class="btn-outline">Get a Demo</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="terminal-window">
+        <div class="terminal-bar">
+          <div class="terminal-dots">
+            <i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i>
+          </div>
+          <span class="terminal-title">Terminal</span>
+          <div class="terminal-spacer"></div>
+        </div>
+        <div class="terminal-body">
+          <div class="t-line">
+            <span class="t-prompt">▲ ~</span>
+            <span class="t-cmd">npx create-next-app@latest</span>
+          </div>
+          <div class="t-line dim">
+            <span class="t-ok">✓</span> What is your project named?
+            <span class="t-val">my-app</span>
+          </div>
+          <div class="t-line dim">
+            <span class="t-ok">✓</span> Would you like to use TypeScript?
+            <span class="t-val">Yes</span>
+          </div>
+          <div class="t-line dim">
+            <span class="t-ok">✓</span> Would you like to use ESLint?
+            <span class="t-val">Yes</span>
+          </div>
+          <div class="t-line dim">
+            <span class="t-ok">✓</span> Would you like to use Tailwind CSS?
+            <span class="t-val">Yes</span>
+          </div>
+          <div class="t-line dim">
+            <span class="t-ok">✓</span> Would you like to use `src/`
+            directory? <span class="t-val">No</span>
+          </div>
+          <div class="t-line dim">
+            <span class="t-ok">✓</span> Would you like to use App Router?
+            <span class="t-val">Yes</span>
+          </div>
+          <div class="t-line">
+            <span class="t-prompt">▲ ~</span>
+            <span class="t-cmd">cd my-app && vercel</span>
+          </div>
+          <div class="t-line">
+            <span class="t-success">🎉 Deployed!</span>
+            <span class="t-url">https://my-app.vercel.app</span>
+          </div>
+          <div class="t-line cursor-line">
+            <span class="t-prompt">▲ ~</span> <span class="t-cursor"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOGOS ============ -->
+  <section class="logos-section">
+    <div class="container">
+      <p class="logos-label">Trusted by the best frontend teams</p>
+      <div class="logos-strip">
+        <div class="logo-item">
+          <span class="logo-text">Washington Post</span>
+        </div>
+        <div class="logo-item">
+          <span class="logo-text">Under Armour</span>
+        </div>
+        <div class="logo-item"><span class="logo-text">Adobe</span></div>
+        <div class="logo-item"><span class="logo-text">Notion</span></div>
+        <div class="logo-item"><span class="logo-text">HashiCorp</span></div>
+        <div class="logo-item"><span class="logo-text">Loom</span></div>
+        <div class="logo-item"><span class="logo-text">Okta</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DEVELOP ============ -->
+  <section class="workflow-section" id="develop">
+    <div class="container">
+      <div class="workflow-header">
+        <div class="step-badge">
+          <span>01</span><span class="step-line"></span>
+        </div>
+        <p class="step-label gradient-purple">Develop</p>
+        <h2>Start with the developer</h2>
+        <p class="step-desc">
+          Developers love Next.js, the open source React framework Vercel
+          built together with Google and Facebook. Next.js powers the biggest
+          websites like Patreon, for use cases in e-commerce, travel, news,
+          and marketing.
+        </p>
+        <a href="#" class="arrow-link">Explore Developer Experience
+          <svg width="16" height="16" viewBox="0 0 16 16">
+            <path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg></a>
+      </div>
+      <div class="code-window">
+        <div class="code-bar">
+          <div class="terminal-dots">
+            <i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i>
+          </div>
+          <div class="code-tabs">
+            <button class="code-tab active">page.tsx</button>
+            <button class="code-tab">layout.tsx</button>
+            <button class="code-tab">globals.css</button>
+          </div>
+        </div>
+        <div class="code-body">
+          <div class="line-nums">
+            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
+          </div>
+          <pre class="code-text"><span class="c-kw">import</span> { <span class="c-var">Suspense</span> } <span class="c-kw">from</span> <span class="c-str">'react'</span>
+<span class="c-kw">import</span> { <span class="c-var">Header</span>, <span class="c-var">Footer</span> } <span class="c-kw">from</span> <span class="c-str">'./components'</span>
+<span class="c-kw">import</span> { <span class="c-var">PostFeed</span> } <span class="c-kw">from</span> <span class="c-str">'./post-feed'</span>
+<span class="c-kw">import</span> { <span class="c-var">Weather</span> } <span class="c-kw">from</span> <span class="c-str">'./weather'</span>
+
+<span class="c-kw">export default function</span> <span class="c-fn">Page</span>() {
+  <span class="c-kw">return</span> (
+    <span class="c-tag">&lt;main</span> <span class="c-attr">className</span>=<span class="c-str">"grid"</span><span class="c-tag">&gt;</span>
+      <span class="c-tag">&lt;Header /&gt;</span>
+      <span class="c-tag">&lt;Suspense</span> <span class="c-attr">fallback</span>=<span class="c-str">{&lt;Loading /&gt;}</span><span class="c-tag">&gt;</span>
+        <span class="c-tag">&lt;PostFeed /&gt;</span>
+      <span class="c-tag">&lt;/Suspense&gt;</span>
+      <span class="c-tag">&lt;Suspense</span> <span class="c-attr">fallback</span>=<span class="c-str">{&lt;Skeleton /&gt;}</span><span class="c-tag">&gt;</span>
+        <span class="c-tag">&lt;Weather</span> <span class="c-attr">city</span>=<span class="c-str">"sf"</span> <span class="c-tag">/&gt;</span>
+      <span class="c-tag">&lt;/Suspense&gt;</span>
+      <span class="c-tag">&lt;Footer /&gt;</span>
+    <span class="c-tag">&lt;/main&gt;</span>
+  )
+}
+
+<span class="c-cm">// Deployed to Vercel with zero configuration</span>
+<span class="c-cm">// git push → live in seconds</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PREVIEW ============ -->
+  <section class="workflow-section" id="preview">
+    <div class="container">
+      <div class="workflow-header">
+        <div class="step-badge">
+          <span>02</span><span class="step-line"></span>
+        </div>
+        <p class="step-label gradient-blue">Preview</p>
+        <h2>Accelerate with your team</h2>
+        <p class="step-desc">
+          Every push automatically creates a new preview deployment. Share,
+          review, and iterate with your entire team before going live.
+        </p>
+        <a href="#" class="arrow-link">Start Deploying
+          <svg width="16" height="16" viewBox="0 0 16 16">
+            <path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg></a>
+      </div>
+      <div class="preview-demo">
+        <div class="browser-frame">
+          <div class="browser-top">
+            <div class="terminal-dots">
+              <i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i>
+            </div>
+            <div class="browser-url">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <span>feature-xyz-a1b2.vercel.app</span>
+            </div>
+            <div class="browser-actions">
+              <span class="deploy-badge ready">● Ready</span>
+            </div>
+          </div>
+          <div class="browser-body">
+            <div class="mock-site">
+              <div class="mock-nav">
+                <div class="mock-nav-logo"></div>
+                <div class="mock-nav-links">
+                  <div class="mock-pill"></div>
+                  <div class="mock-pill"></div>
+                  <div class="mock-pill"></div>
+                  <div class="mock-pill"></div>
+                </div>
+                <div class="mock-nav-btn"></div>
+              </div>
+              <div class="mock-hero-area">
+                <div class="mock-tag"></div>
+                <div class="mock-h1"></div>
+                <div class="mock-h1 short"></div>
+                <div class="mock-p"></div>
+                <div class="mock-p w60"></div>
+                <div class="mock-btns">
+                  <div class="mock-btn-pri"></div>
+                  <div class="mock-btn-sec"></div>
+                </div>
+              </div>
+              <div class="mock-cards-row">
+                <div class="mock-card-item">
+                  <div class="mc-img"></div>
+                  <div class="mc-t"></div>
+                  <div class="mc-d"></div>
+                  <div class="mc-d short"></div>
+                </div>
+                <div class="mock-card-item">
+                  <div class="mc-img"></div>
+                  <div class="mc-t"></div>
+                  <div class="mc-d"></div>
+                  <div class="mc-d short"></div>
+                </div>
+                <div class="mock-card-item">
+                  <div class="mc-img"></div>
+                  <div class="mc-t"></div>
+                  <div class="mc-d"></div>
+                  <div class="mc-d short"></div>
+                </div>
+              </div>
+            </div>
+            <div class="preview-comment">
+              <div class="comment-avatar-circle">JD</div>
+              <div class="comment-body">
+                <strong>Jane Doe</strong>
+                <p>This looks great — ship it! 🚀</p>
+              </div>
+            </div>
+            <div class="preview-status-bar">
+              <div class="status-item">
+                <span class="status-dot green"></span><span>Deployed in 8s</span>
+              </div>
+              <div class="status-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg><span>3 viewers</span>
+              </div>
+              <div class="status-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg><span>2 comments</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SHIP ============ -->
+  <section class="workflow-section" id="ship">
+    <div class="container">
+      <div class="workflow-header">
+        <div class="step-badge">
+          <span>03</span><span class="step-line"></span>
+        </div>
+        <p class="step-label gradient-orange">Ship</p>
+        <h2>Delight every visitor</h2>
+        <p class="step-desc">
+          Vercel's Edge Network ensures your site is fast and reliable
+          everywhere. Automatic HTTPS, smart caching, and globally
+          distributed.
+        </p>
+        <a href="#" class="arrow-link">Explore the Edge Network
+          <svg width="16" height="16" viewBox="0 0 16 16">
+            <path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg></a>
+      </div>
+      <div class="globe-area">
+        <div class="globe-container">
+          <div class="globe-sphere">
+            <div class="orbit orbit-1"></div>
+            <div class="orbit orbit-2"></div>
+            <div class="orbit orbit-3"></div>
+            <div class="orbit orbit-4"></div>
+            <div class="g-dot g1"></div>
+            <div class="g-dot g2"></div>
+            <div class="g-dot g3"></div>
+            <div class="g-dot g4"></div>
+            <div class="g-dot g5"></div>
+            <div class="g-dot g6"></div>
+            <div class="g-dot g7"></div>
+            <div class="g-dot g8"></div>
+            <div class="g-dot g9"></div>
+            <div class="g-dot g10"></div>
+            <div class="g-connect c1"></div>
+            <div class="g-connect c2"></div>
+            <div class="g-connect c3"></div>
+            <div class="g-connect c4"></div>
+            <div class="globe-core"></div>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-num">~50ms</span><span class="stat-lbl">Avg. Response</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-box">
+            <span class="stat-num">99.99%</span><span class="stat-lbl">Uptime SLA</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-box">
+            <span class="stat-num">18</span><span class="stat-lbl">Global Regions</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-box">
+            <span class="stat-num">Tbps</span><span class="stat-lbl">Bandwidth</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="section-center-header">
+        <h2>Explore the Vercel Way</h2>
+        <p>
+          Frameworks, infrastructure, and workflows — everything to build
+          remarkable web experiences.
+        </p>
+      </div>
+      <div class="features-grid">
+        <div class="f-card f-large">
+          <div class="f-card-text">
+            <div class="f-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+            </div>
+            <h3>Speed Insights</h3>
+            <p>
+              Monitor real Core Web Vitals from actual visitors. Understand
+              performance at every layer.
+            </p>
+          </div>
+          <div class="f-visual-speed">
+            <div class="chart-bars">
+              <div class="bar-group">
+                <div class="bar" style="--h: 35%">
+                  <div class="bar-fill blue"></div>
+                </div>
+                <span>FCP</span>
+              </div>
+              <div class="bar-group">
+                <div class="bar" style="--h: 88%">
+                  <div class="bar-fill green"></div>
+                </div>
+                <span>LCP</span>
+              </div>
+              <div class="bar-group">
+                <div class="bar" style="--h: 50%">
+                  <div class="bar-fill blue"></div>
+                </div>
+                <span>CLS</span>
+              </div>
+              <div class="bar-group">
+                <div class="bar" style="--h: 92%">
+                  <div class="bar-fill green"></div>
+                </div>
+                <span>FID</span>
+              </div>
+              <div class="bar-group">
+                <div class="bar" style="--h: 65%">
+                  <div class="bar-fill blue"></div>
+                </div>
+                <span>TTFB</span>
+              </div>
+              <div class="bar-group">
+                <div class="bar" style="--h: 80%">
+                  <div class="bar-fill green"></div>
+                </div>
+                <span>INP</span>
+              </div>
+            </div>
+            <div class="score-pill">
+              <span class="score-dot"></span>Score: <strong>96</strong>
+            </div>
+          </div>
+        </div>
+        <div class="f-card f-large">
+          <div class="f-card-text">
+            <div class="f-icon purple">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M9 12l2 2 4-4" />
+                <circle cx="12" cy="12" r="10" />
+              </svg>
+            </div>
+            <h3>Conformance</h3>
+            <p>
+              Codify best practices. Automated checks for performance,
+              security, and accessibility.
+            </p>
+          </div>
+          <div class="f-visual-conform">
+            <div class="conform-list">
+              <div class="conform-row pass">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0070f3" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg><span>Performance Budget</span><em class="pass-text">Passed</em>
+              </div>
+              <div class="conform-row pass">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0070f3" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg><span>Accessibility (WCAG)</span><em class="pass-text">Passed</em>
+              </div>
+              <div class="conform-row pass">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0070f3" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg><span>Security Headers</span><em class="pass-text">Passed</em>
+              </div>
+              <div class="conform-row warn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg><span>Image Optimization</span><em class="warn-text">Warning</em>
+              </div>
+              <div class="conform-row pass">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0070f3" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg><span>Bundle Size</span><em class="pass-text">Passed</em>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="f-card f-small">
+          <div class="f-icon blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M3 9h18M9 21V9" />
+            </svg>
+          </div>
+          <h3>Analytics</h3>
+          <p>
+            Privacy-friendly, cookie-free web analytics with real-time
+            insights.
+          </p>
+        </div>
+        <div class="f-card f-small">
+          <div class="f-icon red">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <h3>Firewall</h3>
+          <p>
+            Automatically mitigate DDoS attacks and block malicious traffic.
+          </p>
+        </div>
+        <div class="f-card f-small">
+          <div class="f-icon green">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4" />
+            </svg>
+          </div>
+          <h3>Edge Config</h3>
+          <p>
+            Ultra-low latency data store for feature flags and A/B testing.
+          </p>
+        </div>
+        <div class="f-card f-small">
+          <div class="f-icon orange">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path
+                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+              <line x1="12" y1="22.08" x2="12" y2="12" />
+            </svg>
+          </div>
+          <h3>KV Storage</h3>
+          <p>
+            Serverless Redis-compatible store for session data, caching, and
+            more.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FRAMEWORKS ============ -->
+  <section class="frameworks-section" id="frameworks">
+    <div class="container">
+      <div class="section-center-header">
+        <h2>Start with your favorite framework</h2>
+        <p>Zero-configuration deployments for 35+ frameworks.</p>
+      </div>
+      <div class="fw-grid">
+        <a href="#" class="fw-card">
+          <div class="fw-logo">
+            <svg viewBox="0 0 180 180" width="42" height="42">
+              <mask id="m0" maskUnits="userSpaceOnUse" width="180" height="180" x="0" y="0">
+                <circle cx="90" cy="90" r="90" fill="#fff" />
+              </mask>
+              <g mask="url(#m0)">
+                <circle cx="90" cy="90" r="90" fill="#000" />
+                <path d="M149.508 157.52L69.142 54H54v71.97h12.114V69.384l73.885 95.461a90.304 90.304 0 009.509-7.325z"
+                  fill="url(#p0)" />
+                <rect fill="url(#p1)" height="72" width="12" x="115" y="54" />
+              </g>
+              <defs>
+                <linearGradient id="p0" x1="109" y1="116.5" x2="144.5" y2="160.5" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#fff" />
+                  <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="p1" x1="121" y1="54" x2="120.799" y2="106.875" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#fff" />
+                  <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span>Next.js</span>
+        </a>
+        <a href="#" class="fw-card">
+          <div class="fw-logo react-logo">⚛</div>
+          <span>React</span>
+        </a>
+        <a href="#" class="fw-card">
+          <div class="fw-logo">
+            <svg viewBox="0 0 24 24" width="42" height="42">
+              <path fill="#41B883" d="M1 3.5L12 22 23 3.5H18.5L12 15 5.5 3.5z" />
+              <path fill="#35495E" d="M5.5 3.5L12 15l6.5-11.5H15L12 8.5 9 3.5z" />
+            </svg>
+          </div>
+          <span>Vue</span>
+        </a>
+        <a href="#" class="fw-card">
+          <div class="fw-logo">
+            <svg viewBox="0 0 24 24" width="42" height="42" fill="#E23237">
+              <path
+                d="M9.93 12.645h4.134L11.996 7.74zM.266 18.094l6.473-14.89a.522.522 0 01.958 0l2.66 5.947H5.388l-1.12 2.497h5.988l1.747 3.916H6.476l-1.123 2.527H24l-12-27-12 27z" />
+            </svg>
+          </div>
+          <span>Angular</span>
+        </a>
+        <a href="#" class="fw-card">
+          <div class="fw-logo svelte-logo">
+            <svg viewBox="0 0 24 24" width="42" height="42">
+              <path fill="#FF3E00"
+                d="M20.3 4.4C18.1 1.3 13.9.2 10.8 1.8L5 5.1c-1.4.8-2.5 2.1-3 3.6-.4 1.2-.3 2.5.1 3.7-.3.4-.6.9-.7 1.4-.5 1.8 0 3.7 1.1 5.1 2.2 3.1 6.4 4.2 9.5 2.6l5.7-3.3c1.4-.8 2.5-2.1 3-3.6.4-1.2.3-2.5-.1-3.7.3-.4.6-.9.7-1.4.5-1.9 0-3.8-1-5.1z" />
+            </svg>
+          </div>
+          <span>Svelte</span>
+        </a>
+        <a href="#" class="fw-card">
+          <div class="fw-logo">
+            <svg viewBox="0 0 24 24" width="42" height="42">
+              <path
+                d="M16.074 16.86c-.05-.582-.209-1.13-.457-1.644-.752-1.052-1.585-2.046-2.31-3.108-.353-.517-.666-1.06-.918-1.634-.352-.8-.512-1.635-.334-2.513.108-.534.349-1.004.718-1.4"
+                fill="none" stroke="#FF5D01" stroke-width="1.5" />
+              <circle cx="12" cy="12" r="3" fill="#FF5D01" />
+            </svg>
+          </div>
+          <span>Astro</span>
+        </a>
+        <a href="#" class="fw-card">
+          <div class="fw-logo">
+            <svg viewBox="0 0 24 24" width="42" height="42">
+              <path
+                d="M13.4 20.2H3.6c-.3 0-.5-.1-.7-.2-.2-.2-.3-.4-.3-.7l6.8-13.3c.1-.3.3-.5.5-.6.2-.1.5-.2.7-.2s.5.1.7.2l3 5.4"
+                fill="none" stroke="#00DC82" stroke-width="1.5" />
+              <path d="M20.6 20.2h-7.2l5-8.8c.1-.2.3-.4.5-.5.2-.1.4-.2.7-.2.2 0 .5.1.7.2l3.3 5.8" fill="none"
+                stroke="#00DC82" stroke-width="1.5" />
+            </svg>
+          </div>
+          <span>Nuxt</span>
+        </a>
+        <a href="#" class="fw-card">
+          <div class="fw-logo">
+            <svg viewBox="0 0 24 24" width="42" height="42">
+              <circle cx="12" cy="12" r="8" fill="none" stroke="#e8e8e8" stroke-width="1.5" />
+              <path d="M12 4v16M4 12h16" stroke="#e8e8e8" stroke-width="1.5" />
+            </svg>
+          </div>
+          <span>Remix</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ENTERPRISE ============ -->
+  <section class="enterprise-section" id="enterprise">
+    <div class="container">
+      <div class="section-center-header">
+        <h2>Built for <span class="gradient-enterprise">Enterprise</span></h2>
+        <p>
+          Security, compliance, and control for your most critical
+          applications.
+        </p>
+      </div>
+      <div class="ent-grid">
+        <div class="ent-card">
+          <div class="ent-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <h4>Advanced DDoS Mitigation</h4>
+          <p>Enterprise-grade protection against volumetric attacks.</p>
+        </div>
+        <div class="ent-card">
+          <div class="ent-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="11" width="18" height="11" rx="2" />
+              <path d="M7 11V7a5 5 0 0110 0v4" />
+            </svg>
+          </div>
+          <h4>SOC 2 Type II Compliant</h4>
+          <p>Independently audited security controls.</p>
+        </div>
+        <div class="ent-card">
+          <div class="ent-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <h4>Role-Based Access</h4>
+          <p>Granular permissions for teams and deployments.</p>
+        </div>
+        <div class="ent-card">
+          <div class="ent-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 6v6l4 2" />
+            </svg>
+          </div>
+          <h4>99.99% Uptime SLA</h4>
+          <p>Guaranteed reliability with priority response.</p>
+        </div>
+        <div class="ent-card">
+          <div class="ent-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+          </div>
+          <h4>Observability</h4>
+          <p>Logs, metrics, and traces for every invocation.</p>
+        </div>
+        <div class="ent-card">
+          <div class="ent-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+              <line x1="4" y1="22" x2="4" y2="15" />
+            </svg>
+          </div>
+          <h4>Custom Environments</h4>
+          <p>Isolated staging, QA, and production.</p>
+        </div>
+      </div>
+      <div class="ent-cta">
+        <a href="#" class="btn-white">Contact Sales</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-center-header">
+        <h2>Loved by developers worldwide</h2>
+      </div>
+      <div class="testimonials-masonry">
+        <div class="t-card">
+          <div class="t-top">
+            <div class="t-avatar" style="--c1: #0070f3; --c2: #7928ca">
+              GR
+            </div>
+            <div class="t-meta">
+              <strong>Guillermo Rauch</strong><span>@rauchg</span>
+            </div>
+          </div>
+          <p>
+            "Vercel has completely transformed how our team ships. From idea
+            to production in minutes."
+          </p>
+        </div>
+        <div class="t-card">
+          <div class="t-top">
+            <div class="t-avatar" style="--c1: #ff0080; --c2: #7928ca">
+              LR
+            </div>
+            <div class="t-meta">
+              <strong>Lee Robinson</strong><span>@leeerob</span>
+            </div>
+          </div>
+          <p>
+            "Preview deployments changed everything. Every PR gets a unique
+            URL — designers and PMs review instantly."
+          </p>
+        </div>
+        <div class="t-card">
+          <div class="t-top">
+            <div class="t-avatar" style="--c1: #50e3c2; --c2: #0070f3">
+              SK
+            </div>
+            <div class="t-meta">
+              <strong>Sarah Kim</strong><span>@sarahcodes</span>
+            </div>
+          </div>
+          <p>
+            "We saw a 40% improvement in Core Web Vitals within the first week
+            of migrating."
+          </p>
+        </div>
+        <div class="t-card">
+          <div class="t-top">
+            <div class="t-avatar" style="--c1: #f5a623; --c2: #ee0000">
+              MJ
+            </div>
+            <div class="t-meta">
+              <strong>Michael Johnson</strong><span>@mjdev</span>
+            </div>
+          </div>
+          <p>
+            "Zero config deployments, instant rollbacks, edge caching — Vercel
+            handles infra so we focus on product."
+          </p>
+        </div>
+        <div class="t-card">
+          <div class="t-top">
+            <div class="t-avatar" style="--c1: #7928ca; --c2: #ff0080">
+              AR
+            </div>
+            <div class="t-meta">
+              <strong>Ana Rodriguez</strong><span>@ana_builds</span>
+            </div>
+          </div>
+          <p>
+            "Push to main and your site is live globally in seconds. Pure
+            magic. ✨"
+          </p>
+        </div>
+        <div class="t-card">
+          <div class="t-top">
+            <div class="t-avatar" style="--c1: #0070f3; --c2: #50e3c2">
+              DW
+            </div>
+            <div class="t-meta">
+              <strong>David Wang</strong><span>@dwang_dev</span>
+            </div>
+          </div>
+          <p>
+            "From Next.js to Edge Functions to the AI SDK — Vercel keeps
+            pushing the web forward."
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta-section">
+    <div class="cta-glow"></div>
+    <div class="container cta-inner">
+      <h2><span>Develop.</span> <span>Preview.</span> <span>Ship.</span></h2>
+      <div class="cta-btns">
+        <a href="#" class="btn-white lg">Start Deploying
+          <svg width="16" height="16" viewBox="0 0 16 16">
+            <path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg></a>
+        <a href="#" class="btn-outline lg">Get a Demo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <svg height="22" viewBox="0 0 75 65" fill="#fff">
+            <path d="M37.59.25l36.95 64H.64l36.95-64z" />
+          </svg>
+        </div>
+        <div class="footer-col">
+          <h5>Product</h5>
+          <ul>
+            <li><a href="#">Previews</a></li>
+            <li><a href="#">AI</a></li>
+            <li><a href="#">Edge Network</a></li>
+            <li><a href="#">Analytics</a></li>
+            <li><a href="#">Speed Insights</a></li>
+            <li><a href="#">Next.js</a></li>
+            <li><a href="#">Turbopack</a></li>
+            <li><a href="#">v0</a></li>
+            <li><a href="#">Enterprise</a></li>
+            <li><a href="#">Changelog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Resources</h5>
+          <ul>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">Experts</a></li>
+            <li><a href="#">Customers</a></li>
+            <li><a href="#">Guides</a></li>
+            <li><a href="#">Help</a></li>
+            <li><a href="#">Integrations</a></li>
+            <li><a href="#">Templates</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Next.js Conf</a></li>
+            <li><a href="#">Open Source</a></li>
+            <li><a href="#">Partners</a></li>
+            <li><a href="#">Security</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Legal</h5>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Trademark Policy</a></li>
+            <li><a href="#">Inactivity Policy</a></li>
+            <li><a href="#">DPA</a></li>
+            <li><a href="#">SLA</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Vercel, Inc.</p>
+        <div class="footer-theme">
+          <button class="theme-btn active" title="System">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <line x1="8" y1="21" x2="16" y2="21" />
+              <line x1="12" y1="17" x2="12" y2="21" />
+            </svg>
+          </button>
+          <button class="theme-btn" title="Dark">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <button class="theme-btn" title="Light">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+        </div>
+        <div class="footer-social">
+          <a href="#" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+            </svg></a>
+          <a href="#" aria-label="X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg></a>
+          <a href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ JAVASCRIPT ============ -->
+  <script>
+    // ---- Search Data ----
+    const searchData = [
+      {
+        title: "Getting Started with Vercel",
+        tag: "Guide",
+        category: "docs",
+        icon: "doc",
+      },
+      {
+        title: "Deploying with Git",
+        tag: "Docs",
+        category: "docs",
+        icon: "doc",
+      },
+      {
+        title: "Environment Variables",
+        tag: "Docs",
+        category: "docs",
+        icon: "doc",
+      },
+      {
+        title: "Serverless Functions",
+        tag: "Feature",
+        category: "product",
+        icon: "bolt",
+      },
+      {
+        title: "Edge Functions",
+        tag: "Feature",
+        category: "product",
+        icon: "bolt",
+      },
+      {
+        title: "Edge Middleware",
+        tag: "Feature",
+        category: "product",
+        icon: "bolt",
+      },
+      {
+        title: "Next.js on Vercel",
+        tag: "Framework",
+        category: "framework",
+        icon: "star",
+      },
+      {
+        title: "React on Vercel",
+        tag: "Framework",
+        category: "framework",
+        icon: "star",
+      },
+      {
+        title: "Vue on Vercel",
+        tag: "Framework",
+        category: "framework",
+        icon: "star",
+      },
+      {
+        title: "Svelte on Vercel",
+        tag: "Framework",
+        category: "framework",
+        icon: "star",
+      },
+      {
+        title: "Angular on Vercel",
+        tag: "Framework",
+        category: "framework",
+        icon: "star",
+      },
+      {
+        title: "Nuxt on Vercel",
+        tag: "Framework",
+        category: "framework",
+        icon: "star",
+      },
+      {
+        title: "Astro on Vercel",
+        tag: "Framework",
+        category: "framework",
+        icon: "star",
+      },
+      {
+        title: "Remix on Vercel",
+        tag: "Framework",
+        category: "framework",
+        icon: "star",
+      },
+      { title: "Custom Domains", tag: "Docs", category: "docs", icon: "doc" },
+      {
+        title: "Preview Deployments",
+        tag: "Feature",
+        category: "product",
+        icon: "bolt",
+      },
+      {
+        title: "Production Deployments",
+        tag: "Docs",
+        category: "docs",
+        icon: "doc",
+      },
+      { title: "Monorepos", tag: "Guide", category: "docs", icon: "doc" },
+      {
+        title: "Speed Insights",
+        tag: "Product",
+        category: "product",
+        icon: "bolt",
+      },
+      {
+        title: "Web Analytics",
+        tag: "Product",
+        category: "product",
+        icon: "bolt",
+      },
+      {
+        title: "Firewall",
+        tag: "Product",
+        category: "product",
+        icon: "bolt",
+      },
+      {
+        title: "Edge Config",
+        tag: "Product",
+        category: "product",
+        icon: "bolt",
+      },
+      {
+        title: "KV Storage",
+        tag: "Product",
+        category: "product",
+        icon: "bolt",
+      },
+      {
+        title: "Postgres",
+        tag: "Product",
+        category: "product",
+        icon: "bolt",
+      },
+      {
+        title: "Blob Storage",
+        tag: "Product",
+        category: "product",
+        icon: "bolt",
+      },
+      { title: "AI SDK", tag: "Product", category: "product", icon: "bolt" },
+      { title: "Vercel CLI", tag: "Tool", category: "docs", icon: "doc" },
+      {
+        title: "Project Settings",
+        tag: "Docs",
+        category: "docs",
+        icon: "doc",
+      },
+      {
+        title: "Team Management",
+        tag: "Docs",
+        category: "docs",
+        icon: "doc",
+      },
+      {
+        title: "Build Configuration",
+        tag: "Docs",
+        category: "docs",
+        icon: "doc",
+      },
+      {
+        title: "Redirects and Rewrites",
+        tag: "Docs",
+        category: "docs",
+        icon: "doc",
+      },
+      {
+        title: "Image Optimization",
+        tag: "Feature",
+        category: "product",
+        icon: "bolt",
+      },
+      {
+        title: "Incremental Static Regeneration",
+        tag: "Feature",
+        category: "product",
+        icon: "bolt",
+      },
+      { title: "Caching", tag: "Docs", category: "docs", icon: "doc" },
+      {
+        title: "Security & Compliance",
+        tag: "Company",
+        category: "company",
+        icon: "shield",
+      },
+      {
+        title: "SOC 2 Compliance",
+        tag: "Enterprise",
+        category: "company",
+        icon: "shield",
+      },
+      {
+        title: "Enterprise Features",
+        tag: "Enterprise",
+        category: "company",
+        icon: "shield",
+      },
+      {
+        title: "Contact Sales",
+        tag: "Company",
+        category: "company",
+        icon: "shield",
+      },
+      { title: "Changelog", tag: "Updates", category: "docs", icon: "doc" },
+      { title: "Templates", tag: "Resources", category: "docs", icon: "doc" },
+      {
+        title: "Integrations",
+        tag: "Resources",
+        category: "docs",
+        icon: "doc",
+      },
+      { title: "API Reference", tag: "Docs", category: "docs", icon: "doc" },
+      {
+        title: "Troubleshooting",
+        tag: "Help",
+        category: "docs",
+        icon: "doc",
+      },
+      {
+        title: "Limits & Quotas",
+        tag: "Docs",
+        category: "docs",
+        icon: "doc",
+      },
+      { title: "Turbopack", tag: "Tool", category: "product", icon: "bolt" },
+      {
+        title: "v0 by Vercel",
+        tag: "Product",
+        category: "product",
+        icon: "bolt",
+      },
+    ];
+
+    const iconSVGs = {
+      doc: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+      bolt: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+      star: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+      shield:
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+    };
+
+    // ---- Elements ----
+    const overlay = document.getElementById("searchOverlay");
+    const modal = document.getElementById("searchModal");
+    const input = document.getElementById("searchInput");
+    const searchDefault = document.getElementById("searchDefault");
+    const searchResults = document.getElementById("searchResults");
+    const searchEmpty = document.getElementById("searchEmpty");
+    const searchBtn = document.getElementById("searchBtn");
+    const hamburger = document.getElementById("hamburger");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const mobileSearchTrigger = document.getElementById(
+      "mobileSearchTrigger",
+    );
+
+    let activeIndex = -1;
+
+    // ---- Open / Close ----
+    function openSearch() {
+      overlay.classList.add("open");
+      document.body.style.overflow = "hidden";
+      setTimeout(() => input.focus(), 50);
+      input.value = "";
+      showDefault();
+      activeIndex = -1;
+    }
+
+    function closeSearch() {
+      overlay.classList.remove("open");
+      document.body.style.overflow = "";
+      input.value = "";
+      activeIndex = -1;
+    }
+
+    function showDefault() {
+      searchDefault.style.display = "";
+      searchResults.style.display = "none";
+      searchEmpty.style.display = "none";
+    }
+
+    // ---- Search Logic ----
+    function performSearch(query) {
+      if (!query.trim()) {
+        showDefault();
+        return;
+      }
+
+      const q = query.toLowerCase();
+      const results = searchData.filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) ||
+          item.tag.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q),
+      );
+
+      searchDefault.style.display = "none";
+
+      if (results.length === 0) {
+        searchResults.style.display = "none";
+        searchEmpty.style.display = "";
+        searchEmpty.querySelector(".search-empty-title").textContent =
+          `No results for "${query}"`;
+        return;
+      }
+
+      searchEmpty.style.display = "none";
+      searchResults.style.display = "";
+
+      // Group results
+      const groups = {};
+      results.forEach((r) => {
+        const cat = r.category;
+        if (!groups[cat]) groups[cat] = [];
+        groups[cat].push(r);
+      });
+
+      const catLabels = {
+        docs: "Documentation",
+        product: "Products & Features",
+        framework: "Frameworks",
+        company: "Company",
+      };
+
+      let html = "";
+      for (const [cat, items] of Object.entries(groups)) {
+        html += `<div class="search-group"><div class="search-group-label">${catLabels[cat] || cat}</div>`;
+        items.forEach((item, i) => {
+          const highlighted = highlightMatch(item.title, query);
+          html += `
+                <a href="#" class="search-result-item" data-index="${i}">
+                    ${iconSVGs[item.icon] || iconSVGs.doc}
+                    <span class="search-result-text">${highlighted}</span>
+                    <span class="search-result-tag">${item.tag}</span>
+                    <svg class="search-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>`;
+        });
+        html += "</div>";
+      }
+
+      searchResults.innerHTML = html;
+      activeIndex = -1;
+    }
+
+    function highlightMatch(text, query) {
+      const idx = text.toLowerCase().indexOf(query.toLowerCase());
+      if (idx === -1) return text;
+      const before = text.slice(0, idx);
+      const match = text.slice(idx, idx + query.length);
+      const after = text.slice(idx + query.length);
+      return `${before}<mark>${match}</mark>${after}`;
+    }
+
+    // ---- Keyboard Navigation ----
+    function navigateResults(direction) {
+      const items = modal.querySelectorAll(".search-result-item");
+      if (!items.length) return;
+
+      items.forEach((el) => el.classList.remove("focused"));
+      activeIndex += direction;
+      if (activeIndex < 0) activeIndex = items.length - 1;
+      if (activeIndex >= items.length) activeIndex = 0;
+
+      items[activeIndex].classList.add("focused");
+      items[activeIndex].scrollIntoView({ block: "nearest" });
+    }
+
+    function selectResult() {
+      const items = modal.querySelectorAll(".search-result-item");
+      if (activeIndex >= 0 && items[activeIndex]) {
+        items[activeIndex].click();
+      }
+    }
+
+    // ---- Event Listeners ----
+    searchBtn.addEventListener("click", openSearch);
+    if (mobileSearchTrigger)
+      mobileSearchTrigger.addEventListener("click", () => {
+        mobileMenu.classList.remove("open");
+        openSearch();
+      });
+
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeSearch();
+    });
+
+    input.addEventListener("input", (e) => {
+      performSearch(e.target.value);
+      activeIndex = -1;
+    });
+
+    document.addEventListener("keydown", (e) => {
+      // ⌘K or Ctrl+K to open
+      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+        e.preventDefault();
+        if (overlay.classList.contains("open")) closeSearch();
+        else openSearch();
+      }
+      // Forward slash to open
+      if (
+        e.key === "/" &&
+        !overlay.classList.contains("open") &&
+        document.activeElement.tagName !== "INPUT"
+      ) {
+        e.preventDefault();
+        openSearch();
+      }
+      // ESC to close
+      if (e.key === "Escape" && overlay.classList.contains("open")) {
+        closeSearch();
+      }
+      // Arrow keys
+      if (overlay.classList.contains("open")) {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          navigateResults(1);
+        }
+        if (e.key === "ArrowUp") {
+          e.preventDefault();
+          navigateResults(-1);
+        }
+        if (e.key === "Enter") {
+          e.preventDefault();
+          selectResult();
+        }
+      }
+    });
+
+    // ---- Mobile Menu ----
+    hamburger.addEventListener("click", () => {
+      mobileMenu.classList.toggle("open");
+      hamburger.classList.toggle("active");
+    });
+
+    // Close dropdown on click outside
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".nav-dropdown")) {
+        document
+          .querySelectorAll(".dropdown-menu")
+          .forEach((m) => (m.style.display = ""));
+      }
+    });
+  </script>
+</body>
+
+</html>
